@@ -1,0 +1,462 @@
+## COP2 loop - Assignment 2, student no. 7 (extra contour: Force X on the roof)
+## BEFORE RUNNING: open CFD-Post and load COP2.cst (File > Load State) so all objects exist.
+## "My Assigned Variable" = Force X on wall roof, range -2..2 N (set in COP2_fix.cse).
+## TEST FIRST with $i < 3, then switch to $i < 9.
+
+!for ($i = 1; $i < 9; $i++) {
+!$str = $i;
+## load case v1..v8 (objects persist: Clear All Objects = false)
+>load filename=C:/CFXHome/Assignment2-all-files/Assignment2-v$str.dat.gz, force_reload=true
+
+## ---------- Pressure Windward ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:PressureWalls, view=/VIEW:View 1
+>show /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0, 1.775, -6
+    Scale = 0.502509
+    Pan = 0, 0
+    Rotation Quaternion = 0.279848, -0.364705, -0.115917, 0.880476
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Pressure Windward $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Pressure Leeward ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:PressureWalls, view=/VIEW:View 1
+>show /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = -0.998585, 1.40313, -6.32893
+    Scale = 0.495558
+    Pan = 0, 0
+    Rotation Quaternion = 0.0843535, 0.866829, 0.155134, 0.466287
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Pressure Leeward $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- TKE Plane1 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>show /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0, 1, -16
+    Scale = 0.074776
+    Pan = 0, 0
+    Rotation Quaternion = 0.279848, -0.364705, -0.115917, 0.880476
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 TKE Plane1 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- TKE Plane2 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>show /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0, 5, -16
+    Scale = 0.0807034
+    Pan = 0, 0
+    Rotation Quaternion = 0, -0.707107, 0, 0.707107
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 TKE Plane2 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Velocity Plane1 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>show /LEGEND:Legend Velocity, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.12119, 1, -16.4668
+    Scale = 0.0660096
+    Pan = 0, 0
+    Rotation Quaternion = -4.32978e-17, 0.707107, 0.707107, 4.32978e-17
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Velocity Plane1 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Velocity Plane2 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>show /LEGEND:Legend Velocity, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0, 5, -16
+    Scale = 0.0807034
+    Pan = 0, 0
+    Rotation Quaternion = 0, -0.707107, 0, 0.707107
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Velocity Plane2 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Vector Plane1 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /PLANE:Plane 1 extra, view=/VIEW:View 1
+>show /VECTOR:Vector 1, view=/VIEW:View 1
+>show /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0.12119, 1, -16.4668
+    Scale = 0.0660096
+    Pan = 0, 0
+    Rotation Quaternion = -4.32978e-17, 0.707107, 0.707107, 4.32978e-17
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Vector Plane1 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Vector Plane2 ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /PLANE:Plane 2 extra, view=/VIEW:View 1
+>show /VECTOR:Vector 2, view=/VIEW:View 1
+>show /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = -0.00262447, 4.95386, -16.9426
+    Scale = 0.0455853
+    Pan = 0, 0
+    Rotation Quaternion = 0, -0.707107, 0, 0.707107
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Vector Plane2 $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## ---------- Force X Roof ----------
+## hide everything first, then show only what this picture needs
+>hide /CONTOUR:PressureWalls, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane1, view=/VIEW:View 1
+>hide /CONTOUR:TKEPlane2, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane1, view=/VIEW:View 1
+>hide /CONTOUR:VeloPlane2, view=/VIEW:View 1
+>hide /PLANE:Plane 1, view=/VIEW:View 1
+>hide /PLANE:Plane 2, view=/VIEW:View 1
+>hide /PLANE:Plane 1 extra, view=/VIEW:View 1
+>hide /PLANE:Plane 2 extra, view=/VIEW:View 1
+>hide /VECTOR:Vector 1, view=/VIEW:View 1
+>hide /VECTOR:Vector 2, view=/VIEW:View 1
+>hide /LEGEND:Legend Pressure Contour, view=/VIEW:View 1
+>hide /LEGEND:Legend Velocity, view=/VIEW:View 1
+>hide /LEGEND:Legend for the extra Variable, view=/VIEW:View 1
+>hide /DEFAULT LEGEND:Default Legend View 1, view=/VIEW:View 1
+>hide /WIREFRAME:Wireframe, view=/VIEW:View 1
+>show /CONTOUR:My Assigned Variable, view=/VIEW:View 1
+>show /LEGEND:Legend Assigned Variable, view=/VIEW:View 1
+
+VIEW:View 1
+  Camera Mode = User Specified
+  CAMERA:
+    Option = Pivot Point and Quaternion
+    Pivot Point = 0, 1.775, -6
+    Scale = 0.908901
+    Pan = 0, 0
+    Rotation Quaternion = 0.279848, -0.364705, -0.115917, 0.880476
+  END
+
+END
+
+> update
+HARDCOPY:
+  Antialiasing = On
+  Hardcopy Filename = Assignment2 Force X Roof $str.png
+  Hardcopy Format = png
+  Hardcopy Tolerance = 0.0001
+  Image Height = 600
+  Image Scale = 100
+  Image Size Option = Custom
+  Image Width = 600
+  JPEG Image Quality = 80
+  Transparent Background = Off
+  Use Screen Size = On
+  White Background = Off
+END
+>print
+
+## End of the cycle
+!}
