@@ -20,13 +20,7 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, classifica
 # 1. LOAD AND PREPARE THE DATA
 # =====================================================
 print("--- 1. Loading DI Data ---")
-# Load the Iris dataset directly from Scikit-Learn
-#iris = datasets.load_iris()
 
-# Select TWO features for easy visualization (Petal Length and Petal Width)
-# Column 2 = Petal Length, Column 3 = Petal Width
-#X = iris.data[:, [2, 3]]
-#y = iris.target
 
 COP = pd.read_excel('c:/Users/Тест/Downloads/Telegram Desktop/Beam Damage ML/Beam Damage ML/output.xlsx')
 X = COP.iloc[:, [1, 2]]  # Using petal length and petal width
