@@ -8,6 +8,8 @@ matplotlib.use('TkAgg')
 # ============================================================
 # Loader: read files by base name + changing index
 # ============================================================
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def load_by_index(folder, base_name="P-", start=1, end=5, suffix=".txt"):
     """Read files named base_name + index + suffix from `folder`."""
@@ -38,10 +40,12 @@ def load_by_index(folder, base_name="P-", start=1, end=5, suffix=".txt"):
 # Load all four conditions
 # ============================================================
 
-healthy = load_by_index("Beam_healthy",                     "P-", start=1, end=10, suffix=".txt")
-d296    = load_by_index("Dateset Beam-signal_Damaged-2.96", "P-", start=1, end=10, suffix="-1.txt")
-d592    = load_by_index("Dataset Beam-signal_Damaged-5.92", "P-", start=1, end=10, suffix="-2.txt")
-d887    = load_by_index("Dataset Beam-signal_Damaged-8.87", "P-", start=1, end=10, suffix="-3.txt")
+healthy = load_by_index(os.path.join(BASE_DIR, "Beam_healthy"),
+                        base_name="P-", start=1, end=60, suffix=".txt")
+
+d296    = load_by_index(os.path.join(BASE_DIR, "Dateset Beam-signal_Damaged-2.96"), "P-", start=1, end=60, suffix="-1.txt")
+d592    = load_by_index(os.path.join(BASE_DIR, "Dataset Beam-signal_Damaged-5.92"), "P-", start=1, end=60, suffix="-2.txt")
+d887    = load_by_index(os.path.join(BASE_DIR, "Dataset Beam-signal_Damaged-8.87"), "P-", start=1, end=60, suffix="-3.txt")
 
 
 # ============================================================

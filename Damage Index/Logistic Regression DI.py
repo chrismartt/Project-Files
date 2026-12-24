@@ -22,7 +22,10 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, classifica
 print("--- 1. Loading DI Data ---")
 
 
-COP = pd.read_excel('c:/Users/Тест/Downloads/Telegram Desktop/Beam Damage ML/Beam Damage ML/output.xlsx')
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+COP = pd.read_excel(os.path.join(BASE_DIR, "output.xlsx"))
 X = COP.iloc[:, [1, 2]]  # Using petal length and petal width
 y = COP.iloc[:, 3]
 y = COP.Condition
@@ -179,9 +182,11 @@ plot_decision_regions(X=X_combined_std,
                       classifier=lr,
                       test_idx=range(len(X_train_std), len(X_combined_std)))
 
-plt.xlabel('Petal length [standardized]')
-plt.ylabel('Petal width [standardized]')
+plt.xlabel('D1 [standardized]')
+plt.ylabel('D2 [standardized]')
 plt.legend(loc='upper left')
-plt.title('Logistic Regression on Iris Dataset')
+plt.title('Logistic Regression on Beam Damage Dataset')
 plt.tight_layout()
+plt.savefig(os.path.join(BASE_DIR, "ConfusionMatrix.png"), dpi=300, bbox_inches="tight")
+plt.savefig(os.path.join(BASE_DIR, "LR.png"), dpi=300, bbox_inches="tight")
 plt.show()
